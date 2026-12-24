@@ -18,12 +18,10 @@ model Bookmark {
   id        Int                 @id @default(autoincrement())
   userId    Int
   user      User                @relation(fields: [userId], references: [id])   
-  tag Tag[]              
 }
 
 model Tag {
   id        Int                 @id @default(autoincrement())
-  bookmark Bookmark[]
 }
 
 model BookmarkTag {
