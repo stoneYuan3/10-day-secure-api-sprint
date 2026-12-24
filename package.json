@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@prisma/client": "^7.10.1",
     "@prisma/orm-family-sql": "^8.0.1",
     "@prisma/orm-framework": "^8.0.1",
     "@prisma/orm-postgres": "^8.0.1",
@@ -30,7 +29,7 @@
     "dev": "tsx watch src/app.ts",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
-    "typecheck": "tsc --noEmit"    
+    "typecheck": "tsc --noEmit"
   },
   "type": "module"
 }
