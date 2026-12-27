@@ -17,17 +17,21 @@ model User {
 
 model Bookmark {
   id        Int                 @id @default(autoincrement())
-  userId    Int                 @unique
+  userId    Int
   user      User                @relation(fields: [userId], references: [id],  onDelete: Cascade) 
   url       String 
   createdAt DateTime @default(now())
   updatedAt temporal.UpdatedAt
   title     String?
+  tags BookmarkTag[]
+
+  @@unique([userId,url])
 }
 
 model Tag {
   id        Int                 @id @default(autoincrement())
   name      String              @unique
+  bookmarks BookmarkTag[]
 }
 
 model BookmarkTag {
