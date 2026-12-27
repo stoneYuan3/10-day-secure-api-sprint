@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'e18fb91caa63ba91faad27a4451415e41be0d7f748d39d511b0a9fa03e3fba33'>;
+  StorageHashBase<'5dfff7e97cd759626eedb1342c644ba0850a3ea3e046b9f20862a7fb93a18725'>;
 export type ExecutionHash =
   ExecutionHashBase<'68d019bcbee28038bc0ea3666c057a229d58fb2ca0bf42b34259f3e85c9cf098'>;
 export type ProfileHash =
@@ -331,8 +331,9 @@ export namespace Models {
     updatedAt: FieldOutputTypes['public']['Bookmark']['updatedAt'];
     url: FieldOutputTypes['public']['Bookmark']['url'];
     userId: FieldOutputTypes['public']['Bookmark']['userId'];
+    tags: public_BookmarkTag[];
     user: public_User;
-    readonly [RelationKeys]?: 'user';
+    readonly [RelationKeys]?: 'tags' | 'user';
   };
   export type public_BookmarkTag = {
     bookmarkId: FieldOutputTypes['public']['BookmarkTag']['bookmarkId'];
@@ -344,7 +345,8 @@ export namespace Models {
   export type public_Tag = {
     id: FieldOutputTypes['public']['Tag']['id'];
     name: FieldOutputTypes['public']['Tag']['name'];
-    readonly [RelationKeys]?: never;
+    bookmarks: public_BookmarkTag[];
+    readonly [RelationKeys]?: 'bookmarks';
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -432,8 +434,15 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['userId'] }];
-              indexes: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['userId', 'url'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'Bookmark_userId_idx_a489d58a';
+                  readonly prefix: 'Bookmark_userId_idx';
+                  readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+              ];
               foreignKeys: readonly [
                 {
                   readonly source: {
@@ -642,6 +651,17 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
+              readonly tags: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BookmarkTag';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['bookmarkId'];
+                };
+              };
               readonly user: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
@@ -719,7 +739,19 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
-            readonly relations: Record<string, never>;
+            readonly relations: {
+              readonly bookmarks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BookmarkTag';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['tagId'];
+                };
+              };
+            };
             readonly storage: {
               readonly table: 'Tag';
               readonly namespaceId: 'public';

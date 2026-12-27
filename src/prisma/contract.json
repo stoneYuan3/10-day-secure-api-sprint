@@ -77,6 +77,21 @@
               }
             },
             "relations": {
+              "tags": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "bookmarkId"
+                  ]
+                },
+                "to": {
+                  "model": "BookmarkTag",
+                  "namespace": "public"
+                }
+              },
               "user": {
                 "cardinality": "N:1",
                 "nullable": false,
@@ -200,7 +215,23 @@
                 }
               }
             },
-            "relations": {},
+            "relations": {
+              "bookmarks": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "tagId"
+                  ]
+                },
+                "to": {
+                  "model": "BookmarkTag",
+                  "namespace": "public"
+                }
+              }
+            },
             "storage": {
               "fields": {
                 "id": {
@@ -369,9 +400,7 @@
               "foreignKeys": [
                 {
                   "index": {
-                    "unique": [
-                      "userId"
-                    ]
+                    "name": "Bookmark_userId_idx_a489d58a"
                   },
                   "onDelete": "cascade",
                   "source": {
@@ -390,7 +419,16 @@
                   }
                 }
               ],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "userId"
+                  ],
+                  "name": "Bookmark_userId_idx_a489d58a",
+                  "prefix": "Bookmark_userId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
                   "id"
@@ -399,7 +437,8 @@
               "uniques": [
                 {
                   "columns": [
-                    "userId"
+                    "userId",
+                    "url"
                   ]
                 }
               ]
@@ -586,7 +625,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e18fb91caa63ba91faad27a4451415e41be0d7f748d39d511b0a9fa03e3fba33"
+    "storageHash": "5dfff7e97cd759626eedb1342c644ba0850a3ea3e046b9f20862a7fb93a18725"
   },
   "execution": {
     "executionHash": "68d019bcbee28038bc0ea3666c057a229d58fb2ca0bf42b34259f3e85c9cf098",
