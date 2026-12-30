@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const bookmarkIdSchema = z.string().regex(/^\d+$/, 'id must be a positive integer').transform(Number)
+export const bookmarkIdSchema = z.string().regex(/^\d+$/, 'id must be a positive integer').transform(Number).refine((n) => n>0, 'id must be a positive integer')
 
 export const createBookmarkSchema = z.object({
     userId: z.number().int().positive(),

@@ -9,9 +9,9 @@ app.get('/', (req: Request, res: Response) => {
   res.send('Hello World!');
 });
 
+app.use(express.json())
+app.use('/bookmarks', bookmarksRouter)
+
 app.listen(config.port, () => {
   console.log(`Example app listening on port ${config.port}`);
 });
-
-app.use(express.json())
-app.use('/bookmarks', bookmarksRouter)
