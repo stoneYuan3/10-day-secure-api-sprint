@@ -11,7 +11,7 @@ router.get("/:id", async (req, res) => {
         return res.status(400).json({ error: parsed.error.issues })
     }
     const markId = parsed.data
-    const bookmark = await database.where({ id: markId }).first({ id: markId })
+    const bookmark = await database.where({ id: markId }).first()
     if (!bookmark) {
         return res.status(404).json({ error: "bookmark not found" })
     }
